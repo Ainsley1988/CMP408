@@ -1,5 +1,6 @@
 package imple;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,15 +11,31 @@ public class ProductDaoImp  implements ProductDao{
 
     @Override
     public Product save(Product product) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'save'");
+       
+
+        
+
+        return product;
     }
 
     @Override
     public Optional<Product> findBySku(String sku) {
        
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+        try{
+
+
+
+
+            return Optional.empty();
+
+        }catch(Exception e){
+
+
+
+        }
+                return null;
+
+        
         
     }
 
