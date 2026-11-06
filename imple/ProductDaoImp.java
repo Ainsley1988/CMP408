@@ -1,7 +1,10 @@
 package imple;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import Model.Product;
@@ -9,31 +12,34 @@ import dao.ProductDao;
 
 public class ProductDaoImp  implements ProductDao{
 
+    private final Map<String,Product> products = new HashMap<>();
+
     @Override
     public Product save(Product product) {
+
+
+        if(product == null){
+
+
+
+            throw new IllegalArgumentException("Product cannot be null");
+        }
        
 
+        products.put(product.getSku(), product);
         
 
-        return product;
+        return products.get(product.getSku());
     }
 
     @Override
     public Optional<Product> findBySku(String sku) {
        
-        try{
+       
 
 
+        return Optional.ofNullable(products.get(sku));
 
-
-            return Optional.empty();
-
-        }catch(Exception e){
-
-
-
-        }
-                return null;
 
         
         
@@ -41,14 +47,21 @@ public class ProductDaoImp  implements ProductDao{
 
     @Override
     public List<Product> findAll() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+        
+        List <Product> p  = new ArrayList<>(products.values());
+
+        return p;
     }
 
     @Override
     public boolean deleteBySku(String sku) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteBySku'");
+       
+
+       
+        
+
+
+        return products.remove(sku) != null;
     }
 
 }

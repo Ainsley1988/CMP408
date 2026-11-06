@@ -2,6 +2,7 @@ package service;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutionException;
 
 import Model.Product;
 import dao.ProductDao;
@@ -77,7 +78,9 @@ public class ProductService implements dao.ProductService {
          * 
          * **/
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'list'");
+        
+
+        return productDao.findAll();
     }
 
 
@@ -94,7 +97,29 @@ public class ProductService implements dao.ProductService {
          * 
          * **/
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'restock'");
+
+
+        if(quantityToAdd >0){
+
+
+            throw new IllegalArgumentException(" quanity can not be less than  0 ");
+
+
+        }
+        
+        Product restock = getRequired(sku);
+
+        
+
+        int newQuantity = restock.getQuantity() + quantityToAdd;
+        restock.setQuantity(newQuantity);
+
+
+
+
+        return restock;
+
+
     }
 
 
@@ -128,7 +153,7 @@ public class ProductService implements dao.ProductService {
         );
     }
 
-    
+
         int nQuantity = p.getQuantity() - quantityToBuy;
 
         p.setQuantity(nQuantity);
@@ -150,7 +175,12 @@ public class ProductService implements dao.ProductService {
          * 
          * **/
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+        
+            
+
+            return productDao.deleteBySku(sku);
+
+
     }
 
 

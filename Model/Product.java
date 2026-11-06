@@ -12,6 +12,11 @@ public class Product{
     private int quantity;
 
 
+
+
+
+    public Product(){}
+
     public Product(String sku, String name,Double price,int qnty){
 
 
