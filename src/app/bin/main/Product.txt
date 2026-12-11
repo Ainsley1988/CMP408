@@ -1,0 +1,10 @@
+SKU,Name,Price,Quantity
+SKU001,Soap,2.99,10
+SKU002,ToothPaste,3.2,20
+SKU003,Shampoo,5.99,15
+SKU004,Deodorant,4.99,30
+SKU005,Conditioner,6.49,18
+SKU007,Hand Sanitizer,3.49,0
+SKU008,PlayStation,250.0,10
+SKU009,XBOX,250.0,10
+SKU010,XBOX,250.0,10
